@@ -12,6 +12,14 @@
       <span class="status" id="conn-status" data-state="idle">未连接</span>
     </header>
 
+    <label for="status-filter">按状态筛选</label>
+    <select id="status-filter">
+      <option value="">全部</option>
+      <option value="open">待办</option>
+      <option value="in_progress">进行中</option>
+      <option value="done">已完成</option>
+    </select>
+
     <main class="board" id="board">
       <section class="column" data-status="open">
         <h2>待办 <span class="count" data-count="open">0</span></h2>

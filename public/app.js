@@ -22,6 +22,7 @@ const statusEl = document.getElementById('conn-status');
 const boardEl = document.getElementById('board');
 const composerEl = document.getElementById('composer');
 const titleEl = document.getElementById('title');
+const filterEl = document.getElementById('status-filter');
 
 function setConnection(state, text) {
   statusEl.dataset.state = state;
@@ -51,6 +52,11 @@ async function load() {
 }
 
 function render() {
+  const visibleStatuses = filterEl.value === '' ? Object.keys(STATUS_LABEL) : [filterEl.value];
+  for (const column of boardEl.querySelectorAll('[data-status]')) {
+    column.hidden = !visibleStatuses.includes(column.dataset.status);
+  }
+
   const grouped = { open: [], in_progress: [], done: [] };
   for (const task of tasks) {
     (grouped[task.status] ?? grouped.open).push(task);
@@ -143,6 +149,8 @@ composerEl.addEventListener('submit', async (event) => {
     setConnection('offline', `创建失败：${err.message}`);
   }
 });
+
+filterEl.addEventListener('change', render);
 
 load();
 setInterval(load, 15_000);
