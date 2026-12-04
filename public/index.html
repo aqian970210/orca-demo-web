@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orca Demo · Task Board</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Task Board</h1>
+      <span class="status" id="conn-status" data-state="idle">未连接</span>
+    </header>
+
+    <main class="board" id="board">
+      <section class="column" data-status="open">
+        <h2>待办 <span class="count" data-count="open">0</span></h2>
+        <ul class="cards" data-list="open"></ul>
+      </section>
+      <section class="column" data-status="in_progress">
+        <h2>进行中 <span class="count" data-count="in_progress">0</span></h2>
+        <ul class="cards" data-list="in_progress"></ul>
+      </section>
+      <section class="column" data-status="done">
+        <h2>已完成 <span class="count" data-count="done">0</span></h2>
+        <ul class="cards" data-list="done"></ul>
+      </section>
+    </main>
+
+    <form class="composer" id="composer">
+      <input
+        id="title"
+        name="title"
+        type="text"
+        placeholder="新建任务，回车提交"
+        autocomplete="off"
+        required
+      />
+      <button type="submit">添加</button>
+    </form>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
